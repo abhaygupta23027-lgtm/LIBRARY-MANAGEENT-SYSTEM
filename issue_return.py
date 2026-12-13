@@ -113,6 +113,7 @@ def show_issued_books():
         SELECT
             i.issue_id,
             b.title,
+            s.student_id,
             s.name,
             i.issue_date,
             i.return_date,

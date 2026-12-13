@@ -30,7 +30,12 @@ def create_tables():
         CREATE TABLE IF NOT EXISTS students (
             student_id INTEGER PRIMARY KEY AUTOINCREMENT,
             name TEXT NOT NULL,
-            class_name TEXT NOT NULL
+            class_name TEXT NOT NULL,
+            father_name TEXT NOT NULL DEFAULT '',
+            branch TEXT NOT NULL DEFAULT '',
+            academic_year TEXT NOT NULL DEFAULT '',
+            mobile TEXT NOT NULL DEFAULT '',
+            address TEXT NOT NULL DEFAULT ''
         )
     """)
 
@@ -46,6 +51,25 @@ def create_tables():
             FOREIGN KEY(student_id) REFERENCES students(student_id)
         )
     """)
+
+    student_columns = {
+        row[1] for row in cursor.execute("PRAGMA table_info(students)")
+    }
+    new_student_columns = (
+        ("father_name", "TEXT NOT NULL DEFAULT ''"),
+        ("branch", "TEXT NOT NULL DEFAULT ''"),
+        ("academic_year", "TEXT NOT NULL DEFAULT ''"),
+        ("mobile", "TEXT NOT NULL DEFAULT ''"),
+        ("address", "TEXT NOT NULL DEFAULT ''")
+    )
+    for column, definition in new_student_columns:
+        if column not in student_columns:
+            cursor.execute(
+                "ALTER TABLE students ADD COLUMN {} {}".format(
+                    column,
+                    definition
+                )
+            )
 
     conn.commit()
     conn.close()
